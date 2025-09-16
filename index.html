@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Privacy & Reputation Management Expert</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- FontAwesome CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --accent-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --success-gradient: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            --dark-gradient: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            --text-primary: #1a1a2e;
+            --text-secondary: #6c7293;
+            --text-muted: #8b92b3;
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8fafd;
+            --border-light: rgba(108, 114, 147, 0.1);
+            --shadow-light: 0 2px 20px rgba(0, 0, 0, 0.08);
+            --shadow-medium: 0 8px 30px rgba(0, 0, 0, 0.12);
+            --shadow-heavy: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.7;
+            color: var(--text-primary);
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            overflow-x: hidden;
+        }
+
+        /* Enhanced Header */
+        .hero-section {
+            min-height: 100vh;
+            background: var(--primary-gradient);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .floating-shapes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .shape {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float-shapes 15s ease-in-out infinite;
+        }
+
+        .shape:nth-child(1) {
+            width: 100px;
+            height: 100px;
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .shape:nth-child(2) {
+            width: 150px;
+            height: 150px;
+            top: 60%;
+            right: 10%;
+            animation-delay: 5s;
+        }
+
+        .shape:nth-child(3) {
+            width: 80px;
+            height: 80px;
+            bottom: 20%;
+            left: 20%;
+            animation-delay: 10s;
+        }
+
+        @keyframes float-shapes {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-20px) rotate(90deg); }
+            50% { transform: translateY(-40px) rotate(180deg); }
+            75% { transform: translateY(-20px) rotate(270deg); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateX(0px) translateY(0px); }
+            50% { transform: translateX(10px) translateY(-10px); }
+        }
+
+        .hero-content {
+            text-align: center;
+            color: white;
+            z-index: 10;
+            position: relative;
+            max-width: 800px;
+            padding: 0 20px;
+        }
+
+        .hero-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            animation: slideInUp 1s ease-out;
+        }
+
+        .hero-icon {
+            font-size: 5rem;
+            margin-bottom: 30px;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: pulse 2s ease-in-out infinite;
+            display: block;
+        }
+
+        .hero-subtitle {
+            font-size: 1.4rem;
+            font-weight: 300;
+            opacity: 0.95;
+            margin-bottom: 40px;
+            animation: slideInUp 1s ease-out 0.3s both;
+        }
+
+        .cta-button {
+            background: var(--accent-gradient);
+            border: none;
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(79, 172, 254, 0.3);
+            animation: slideInUp 1s ease-out 0.6s both;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(79, 172, 254, 0.4);
+            color: white;
+        }
+
+        /* Scroll Indicator */
+        .scroll-indicator {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.2);
+            z-index: 9999;
+        }
+
+        .scroll-progress {
+            height: 100%;
+            background: var(--accent-gradient);
+            width: 0%;
+            transition: width 0.1s ease;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .content-section {
+            margin-bottom: 80px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .section-card {
+            background: var(--bg-primary);
+            border-radius: 25px;
+            padding: 60px;
+            box-shadow: var(--shadow-light);
+            border: 1px solid var(--border-light);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--primary-gradient);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .section-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-heavy);
+        }
+
+        .section-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .section-icon-wrapper {
+            width: 80px;
+            height: 80px;
+            border-radius: 20px;
+            background: var(--primary-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 25px;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section-icon-wrapper::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .section-icon-wrapper:hover::before {
+            left: 100%;
+        }
+
+        .section-icon {
+            font-size: 2.2rem;
+            color: white;
+            transition: transform 0.3s ease;
+        }
+
+        .section-icon-wrapper:hover .section-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .section-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 0;
+        }
+
+        .section-content {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-secondary);
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 25px;
+            padding: 20px;
+            border-radius: 15px;
+            background: var(--bg-secondary);
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+
+        .feature-item:hover {
+            background: white;
+            box-shadow: var(--shadow-light);
+            border-left-color: #667eea;
+            transform: translateX(10px);
+        }
+
+        .feature-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            background: var(--secondary-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            flex-shrink: 0;
+            color: white;
+            font-size: 1.1rem;
+        }
+
+        .feature-content {
+            flex: 1;
+        }
+
+        .feature-title {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, rgba(102, 126, 234, 0.15) 0%, rgba(118, 75, 162, 0.15) 100%);
+            padding: 3px 8px;
+            border-radius: 8px;
+            font-weight: 600;
+            color: #667eea;
+        }
+
+        /* Enhanced Steps Section */
+        .steps-container {
+            position: relative;
+        }
+
+        .step-item {
+            background: var(--bg-primary);
+            border-radius: 20px;
+            padding: 35px;
+            margin-bottom: 30px;
+            position: relative;
+            transition: all 0.4s ease;
+            border: 1px solid var(--border-light);
+            overflow: hidden;
+        }
+
+        .step-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 6px;
+            height: 100%;
+            background: var(--primary-gradient);
+            transform: scaleY(0);
+            transition: transform 0.3s ease;
+        }
+
+        .step-item:hover {
+            transform: translateX(15px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .step-item:hover::before {
+            transform: scaleY(1);
+        }
+
+        .step-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            border-radius: 15px;
+            background: var(--accent-gradient);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-right: 20px;
+            box-shadow: 0 6px 20px rgba(79, 172, 254, 0.3);
+        }
+
+        .step-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 1.3rem;
+            margin: 0;
+        }
+
+        .step-description {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            margin-left: 70px;
+        }
+
+        /* Completion Section Enhancement */
+        .completion-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .completion-card {
+            background: var(--bg-secondary);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid var(--border-light);
+        }
+
+        .completion-card:hover {
+            background: white;
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-light);
+        }
+
+        .completion-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 18px;
+            background: var(--success-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: white;
+            font-size: 1.8rem;
+        }
+
+        .completion-title {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .completion-description {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* Footer Enhancement */
+        .footer {
+            background: var(--dark-gradient);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: var(--accent-gradient);
+        }
+
+        .footer-content {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .footer-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        /* Animations */
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.8rem;
+            }
+
+            .hero-icon {
+                font-size: 3.5rem;
+            }
+
+            .section-card {
+                padding: 40px 25px;
+            }
+
+            .section-header {
+                flex-direction: column;
+                text-align: center;
+                margin-bottom: 30px;
+            }
+
+            .section-icon-wrapper {
+                margin-right: 0;
+                margin-bottom: 20px;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .step-item {
+                padding: 25px 20px;
+            }
+
+            .step-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .step-number {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+
+            .step-description {
+                margin-left: 0;
+            }
+
+            .completion-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-title {
+                font-size: 2.2rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+
+            .section-card {
+                padding: 30px 20px;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .main-content {
+                padding: 60px 0;
+            }
+
+            .content-section {
+                margin-bottom: 60px;
+            }
+        }
+
+        /* Additional Enhancement: Floating Action Button */
+        .floating-contact {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: var(--accent-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            box-shadow: 0 8px 25px rgba(79, 172, 254, 0.4);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            text-decoration: none;
+        }
+
+        .floating-contact:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 35px rgba(79, 172, 254, 0.5);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- Scroll Indicator -->
+    <div class="scroll-indicator">
+        <div class="scroll-progress" id="scrollProgress"></div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="floating-shapes">
+            <div class="shape"></div>
+            <div class="shape"></div>
+            <div class="shape"></div>
+        </div>
+        <div class="container">
+            <div class="hero-content">
+                <i class="fas fa-shield-alt hero-icon"></i>
+                <h1 class="hero-title">Digital Privacy Expert</h1>
+                <p class="hero-subtitle">Professional Google Search Result Removal & Social Media Cleanup Service</p>
+                <a target="_blank" href="https://wa.me/8801629472566" class="cta-button">
+                    <i class="fas fa-rocket me-2"></i>
+                    Start Your Privacy Cleanup
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Section 1: Requirements -->
+            <div class="content-section fade-in" id="requirements">
+                <div class="section-card">
+                    <div class="section-header">
+                        <div class="section-icon-wrapper">
+                            <i class="fas fa-clipboard-list section-icon"></i>
+                        </div>
+                        <h2 class="section-title">What I Need From You</h2>
+                    </div>
+                    <div class="section-content">
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="feature-content">
+                                <div class="feature-title">Personal Identity Information</div>
+                                <p>Your <span class="highlight">full name</span> that needs to be removed from Google search results and any associated variations</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-key"></i>
+                            </div>
+                            <div class="feature-content">
+                                <div class="feature-title">Associated Keywords</div>
+                                <p>Any <span class="highlight">specific keywords</span> such as username, email address, company name, or other identifying terms</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fab fa-instagram"></i>
+                            </div>
+                            <div class="feature-content">
+                                <div class="feature-title">Social Media Access</div>
+                                <p><span class="highlight">Instagram account credentials</span> (username & password) for complete account deletion</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="feature-content">
+                                <div class="feature-title">Project Scope</div>
+                                <p><span class="highlight">Scope confirmation</span> - Google only, or extend to other search engines like Bing, Yahoo, DuckDuckGo?</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 2: Getting Started -->
+            <div class="content-section fade-in" id="start">
+                <div class="section-card">
+                    <div class="section-header">
+                        <div class="section-icon-wrapper">
+                            <i class="fas fa-rocket section-icon"></i>
+                        </div>
+                        <h2 class="section-title">How I Will Start the Work</h2>
+                    </div>
+                    <div class="section-content">
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-search-plus"></i>
+                            </div>
+                            <div class="feature-content">
+                                <div class="feature-title">Comprehensive Digital Audit</div>
+                                <p>First, I will use the information you provide to conduct a <span class="highlight">detailed audit</span> – creating a comprehensive list of all the places where your personal information appears online across multiple platforms and search engines.</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-chess-knight"></i>
+                            </div>
+                            <div class="feature-content">
+                                <div class="feature-title">Strategic Removal Plan</div>
+                                <p>Next, I will prepare a <span class="highlight">removal strategy plan</span> outlining all the steps, timelines, and prioritizing the most critical content for immediate action based on visibility and potential impact.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 3: Process Steps -->
+            <div class="content-section fade-in" id="process">
+                <div class="section-card">
+                    <div class="section-header">
+                        <div class="section-icon-wrapper">
+                            <i class="fas fa-cogs section-icon"></i>
+                        </div>
+                        <h2 class="section-title">Step by Step Work Process</h2>
+                    </div>
+                    <div class="section-content">
+                        <div class="steps-container">
+                            <div class="step-item">
+                                <div class="step-header">
+                                    <div class="step-number">1</div>
+                                    <h3 class="step-title">Information Audit & Discovery</h3>
+                                </div>
+                                <p class="step-description">
+                                    Comprehensive collection of all personal profiles, image results, social media links, and mentions from Google and other platforms related to your name and keywords.
+                                </p>
+                            </div>
+
+                            <div class="step-item">
+                                <div class="step-header">
+                                    <div class="step-number">2</div>
+                                    <h3 class="step-title">Content Prioritization</h3>
+                                </div>
+                                <p class="step-description">
+                                    Identify and categorize which content needs immediate removal versus content that can be handled in later phases based on severity, visibility, and potential reputation impact.
+                                </p>
+                            </div>
+
+                            <div class="step-item">
+                                <div class="step-header">
+                                    <div class="step-number">3</div>
+                                    <h3 class="step-title">Google Official Removal Requests</h3>
+                                </div>
+                                <p class="step-description">
+                                    Submit targeted removal requests through Google's official removal tools. Separate specialized requests will be filed for images, personal profiles, and sensitive content categories.
+                                </p>
+                            </div>
+
+                            <div class="step-item">
+                                <div class="step-header">
+                                    <div class="step-number">4</div>
+                                    <h3 class="step-title">Source Website Removal</h3>
+                                </div>
+                                <p class="step-description">
+                                    Direct contact with websites hosting your data to request removal. Submit legal/privacy requests leveraging GDPR, CCPA, and other privacy regulations where applicable.
+                                </p>
+                            </div>
+
+                            <div class="step-item">
+                                <div class="step-header">
+                                    <div class="step-number">5</div>
+                                    <h3 class="step-title">Social Media Account Deletion</h3>
+                                </div>
+                                <p class="step-description">
+                                    Complete permanent deletion of the Instagram account using provided credentials. Clean up and remove other linked profiles and cross-platform references as needed.
+                                </p>
+                            </div>
+
+                            <div class="step-item">
+                                <div class="step-header">
+                                    <div class="step-number">6</div>
+                                    <h3 class="step-title">Monitoring & Verification</h3>
+                                </div>
+                                <p class="step-description">
+                                    Ongoing monitoring of Google and other search engines to confirm successful removal. Resubmit requests for persistent content and track progress throughout the cleanup process.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 4: Project Completion -->
+            <div class="content-section fade-in" id="completion">
+                <div class="section-card">
+                    <div class="section-header">
+                        <div class="section-icon-wrapper">
+                            <i class="fas fa-flag-checkered section-icon"></i>
+                        </div>
+                        <h2 class="section-title">Project Completion & Handover</h2>
+                    </div>
+                    <div class="section-content">
+                        <p style="margin-bottom: 40px; font-size: 1.2rem; color: var(--text-secondary);">
+                            Upon project completion, you will receive a comprehensive <span class="highlight">final report</span> documenting all actions taken and results achieved:
+                        </p>
+                        <div class="completion-grid">
+                            <div class="completion-card">
+                                <div class="completion-icon">
+                                    <i class="fas fa-check-double"></i>
+                                </div>
+                                <h4 class="completion-title">Successful Removals</h4>
+                                <p class="completion-description">Detailed list of all profiles, images, and social links that have been successfully removed from search results</p>
+                            </div>
+                            <div class="completion-card">
+                                <div class="completion-icon">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <h4 class="completion-title">Pending Reviews</h4>
+                                <p class="completion-description">Content still under review with estimated timelines and follow-up action plans for completion</p>
+                            </div>
+                            <div class="completion-card">
+                                <div class="completion-icon">
+                                    <i class="fas fa-shield-alt"></i>
+                                </div>
+                                <h4 class="completion-title">Privacy Guidelines</h4>
+                                <p class="completion-description">Comprehensive guidelines and best practices for protecting your digital privacy going forward</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <h3 class="footer-title">
+                    <i class="fas fa-shield-alt me-2"></i>
+                    Digital Privacy Expert
+                </h3>
+                <p>&copy; 2024 Digital Privacy Expert. Professional reputation management and data removal services.</p>
+                <p style="margin-top: 15px; opacity: 0.7;">Protecting your digital identity with advanced privacy solutions</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Contact Button -->
+    <a href="#requirements" class="floating-contact" title="Get Started">
+        <i class="fas fa-comments"></i>
+    </a>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Enhanced JavaScript functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Scroll progress indicator
+            function updateScrollProgress() {
+                const scrollTop = window.pageYOffset;
+                const docHeight = document.body.scrollHeight - window.innerHeight;
+                const scrollPercent = (scrollTop / docHeight) * 100;
+                document.getElementById('scrollProgress').style.width = scrollPercent + '%';
+            }
+
+            window.addEventListener('scroll', updateScrollProgress);
+
+            // Enhanced fade-in animation with stagger effect
+            const observerOptions = {
+                threshold: 0.15,
+                rootMargin: '0px 0px -80px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(function(entry, index) {
+                    if (entry.isIntersecting) {
+                        setTimeout(() => {
+                            entry.target.classList.add('visible');
+                        }, index * 150);
+                    }
+                });
+            }, observerOptions);
+
+            // Observe all fade-in elements
+            document.querySelectorAll('.fade-in').forEach(function(el) {
+                observer.observe(el);
+            });
+
+            // Staggered animation for step items
+            document.querySelectorAll('.step-item').forEach(function(step, index) {
+                step.style.opacity = '0';
+                step.style.transform = 'translateX(-30px)';
+                step.style.transition = `all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) ${index * 0.1}s`;
+                
+                // Animate when parent section becomes visible
+                const parentSection = step.closest('.content-section');
+                const stepObserver = new IntersectionObserver(function(entries) {
+                    entries.forEach(function(entry) {
+                        if (entry.isIntersecting) {
+                            setTimeout(() => {
+                                step.style.opacity = '1';
+                                step.style.transform = 'translateX(0)';
+                            }, index * 150);
+                        }
+                    });
+                }, { threshold: 0.3 });
+                
+                stepObserver.observe(parentSection);
+            });
+
+            // Feature items animation
+            document.querySelectorAll('.feature-item').forEach(function(item, index) {
+                item.style.opacity = '0';
+                item.style.transform = 'translateY(20px)';
+                item.style.transition = `all 0.5s ease ${index * 0.1}s`;
+                
+                const parentSection = item.closest('.content-section');
+                const featureObserver = new IntersectionObserver(function(entries) {
+                    entries.forEach(function(entry) {
+                        if (entry.isIntersecting) {
+                            setTimeout(() => {
+                                item.style.opacity = '1';
+                                item.style.transform = 'translateY(0)';
+                            }, index * 100);
+                        }
+                    });
+                }, { threshold: 0.2 });
+                
+                featureObserver.observe(parentSection);
+            });
+
+            // Completion cards animation
+            document.querySelectorAll('.completion-card').forEach(function(card, index) {
+                card.style.opacity = '0';
+                card.style.transform = 'scale(0.9) translateY(20px)';
+                card.style.transition = `all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) ${index * 0.2}s`;
+                
+                const parentSection = card.closest('.content-section');
+                const cardObserver = new IntersectionObserver(function(entries) {
+                    entries.forEach(function(entry) {
+                        if (entry.isIntersecting) {
+                            setTimeout(() => {
+                                card.style.opacity = '1';
+                                card.style.transform = 'scale(1) translateY(0)';
+                            }, index * 200);
+                        }
+                    });
+                }, { threshold: 0.3 });
+                
+                cardObserver.observe(parentSection);
+            });
+
+            // Parallax effect for hero section
+            window.addEventListener('scroll', function() {
+                const scrolled = window.pageYOffset;
+                const hero = document.querySelector('.hero-section');
+                const shapes = document.querySelectorAll('.shape');
+                
+                if (hero && scrolled < hero.offsetHeight) {
+                    hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+                    
+                    // Animate floating shapes
+                    shapes.forEach((shape, index) => {
+                        const speed = (index + 1) * 0.3;
+                        shape.style.transform = `translateY(${scrolled * speed}px) rotate(${scrolled * 0.1}deg)`;
+                    });
+                }
+            });
+
+            // Enhanced hover effects for section cards
+            document.querySelectorAll('.section-card').forEach(function(card) {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-15px)';
+                    
+                    // Animate section icon
+                    const icon = this.querySelector('.section-icon');
+                    if (icon) {
+                        icon.style.transform = 'scale(1.2) rotate(10deg)';
+                    }
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                    
+                    // Reset section icon
+                    const icon = this.querySelector('.section-icon');
+                    if (icon) {
+                        icon.style.transform = 'scale(1) rotate(0deg)';
+                    }
+                });
+            });
+
+            // Dynamic icon animations on scroll
+            const iconObserver = new IntersectionObserver(function(entries) {
+                entries.forEach(function(entry) {
+                    if (entry.isIntersecting) {
+                        const icon = entry.target.querySelector('.section-icon');
+                        if (icon) {
+                            icon.style.animation = 'pulse 1.5s ease-in-out';
+                            setTimeout(() => {
+                                icon.style.animation = '';
+                            }, 1500);
+                        }
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            document.querySelectorAll('.section-icon-wrapper').forEach(function(wrapper) {
+                iconObserver.observe(wrapper);
+            });
+
+            // Smooth scroll for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        const offsetTop = target.offsetTop - 80;
+                        window.scrollTo({
+                            top: offsetTop,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            // Floating contact button animation
+            const floatingButton = document.querySelector('.floating-contact');
+            if (floatingButton) {
+                floatingButton.style.opacity = '0';
+                floatingButton.style.transform = 'translateY(100px) scale(0.8)';
+                
+                setTimeout(() => {
+                    floatingButton.style.transition = 'all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+                    floatingButton.style.opacity = '1';
+                    floatingButton.style.transform = 'translateY(0) scale(1)';
+                }, 2000);
+
+                // Pulse effect on scroll
+                window.addEventListener('scroll', function() {
+                    const scrolled = window.pageYOffset;
+                    if (scrolled > 1000) {
+                        floatingButton.style.animation = 'pulse 2s ease-in-out infinite';
+                    } else {
+                        floatingButton.style.animation = '';
+                    }
+                });
+            }
+
+            // Dynamic background gradient shift
+            let gradientAngle = 135;
+            setInterval(() => {
+                gradientAngle = (gradientAngle + 1) % 360;
+                const heroSection = document.querySelector('.hero-section');
+                if (heroSection && gradientAngle % 45 === 0) {
+                    heroSection.style.background = `linear-gradient(${gradientAngle}deg, #667eea 0%, #764ba2 100%)`;
+                }
+            }, 100);
+
+            // Performance optimization: throttle scroll events
+            let ticking = false;
+            function updateOnScroll() {
+                updateScrollProgress();
+                if (!ticking) {
+                    requestAnimationFrame(function() {
+                        // Scroll-based animations here
+                        ticking = false;
+                    });
+                    ticking = true;
+                }
+            }
+
+            window.addEventListener('scroll', updateOnScroll);
+
+            // Add loading animation
+            document.body.style.opacity = '0';
+            window.addEventListener('load', function() {
+                document.body.style.transition = 'opacity 0.8s ease';
+                document.body.style.opacity = '1';
+            });
+
+            // Keyboard accessibility
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Tab') {
+                    document.body.classList.add('keyboard-navigation');
+                }
+            });
+
+            document.addEventListener('mousedown', function() {
+                document.body.classList.remove('keyboard-navigation');
+            });
+        });
+
+        // Advanced cursor interaction (optional enhancement)
+        document.addEventListener('mousemove', function(e) {
+            const cursor = document.querySelector('.custom-cursor');
+            if (!cursor) {
+                const newCursor = document.createElement('div');
+                newCursor.className = 'custom-cursor';
+                newCursor.style.cssText = `
+                    position: fixed;
+                    width: 20px;
+                    height: 20px;
+                    background: radial-gradient(circle, rgba(102,126,234,0.3) 0%, transparent 70%);
+                    border-radius: 50%;
+                    pointer-events: none;
+                    z-index: 9999;
+                    transition: transform 0.1s ease;
+                `;
+                document.body.appendChild(newCursor);
+            }
+            
+            const cursorElement = document.querySelector('.custom-cursor');
+            cursorElement.style.left = e.clientX - 10 + 'px';
+            cursorElement.style.top = e.clientY - 10 + 'px';
+        });
+
+        // Service Worker for caching (optional)
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                // Service worker registration would go here for production
+            });
+        }
+    </script>
+</body>
+</html>
